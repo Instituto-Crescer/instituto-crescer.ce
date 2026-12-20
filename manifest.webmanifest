@@ -1,0 +1,20 @@
+{
+  "name": "Doa Anjo • Instituto Crescer",
+  "short_name": "Doa Anjo",
+  "description": "App oficial do Clube Doa Anjo — Instituto Crescer (Fortaleza e Caucaia, CE). Doação contínua, apadrinhamento, prêmios e canal Bússola Social.",
+  "start_url": "./doa-anjo.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF9F5",
+  "theme_color": "#1B4D25",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-doa-anjo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

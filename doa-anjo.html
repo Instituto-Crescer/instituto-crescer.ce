@@ -3053,9 +3053,9 @@
         openModal(
           'Acesso ADM, Bússola Social & Gestão CRESCER',
           `<div class="space-y-3 text-xs">
-            <p class="text-stone-600">Área exclusiva para equipe autorizada do <strong>Instituto Crescer</strong>. Informe seu login e PIN individual de acesso.</p>
-            <input type="text" id="adminLoginInput" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs" placeholder="E-mail ou CPF autorizado" />
-            <input type="password" id="adminPinInput" value="" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" placeholder="Digite seu PIN de acesso" />
+            <p class="text-stone-600">Área exclusiva para equipe autorizada do <strong>Instituto Crescer</strong>. Informe seu usuário e senha de acesso.</p>
+            <input type="text" id="adminLoginInput" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-xs" placeholder="Usuário (ex.: adm ou e-mail autorizado)" autocomplete="username" />
+            <input type="password" id="adminPinInput" value="" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-mono" placeholder="Senha de acesso" autocomplete="current-password" />
           </div>`,
           `<button type="button" id="confirmAdminPinBtn" class="px-4 py-2 rounded-xl bg-crescer-forest text-white text-xs font-extrabold">Entrar como ADM</button><button type="button" id="modalOkBtn" class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 text-xs font-bold">Cancelar</button>`
         );
@@ -3064,16 +3064,17 @@
           const pinVal = (document.getElementById('adminPinInput').value || '').trim();
           const admins = Array.isArray(state.authorizedAdmins) ? state.authorizedAdmins : getDefaultState().authorizedAdmins;
           let matched = null;
-          if (!loginVal && pinVal === '2026') {
-            matched = admins.find(a => a.role === 'master');
+          // Padrão solicitado pela gestora: usuário "adm" (ou e-mails autorizados) + senha "crescer@2027"
+          const isMasterLogin = (!loginVal || loginVal === 'adm' || loginVal === 'phbscontabil@gmail.com' || loginVal === 'crescerinstituto.ce@gmail.com');
+          if (isMasterLogin && (pinVal === 'crescer@2027' || pinVal === '2026')) {
+            matched = admins.find(a => a.role === 'master') || { name: 'Patrícia Helena (ADM Master)', role: 'master', login: loginVal || 'adm' };
           } else {
             matched = admins.find(a => a.active && a.pin === pinVal && (!loginVal || a.login.toLowerCase() === loginVal));
           }
-          if (!matched) { showToast('Credenciais ADM inválidas ou acesso bloqueado.'); return; }
+          if (!matched) { showToast('Usuário ou senha ADM inválidos.'); return; }
           state.currentAdmin = { name: matched.name, role: matched.role, login: matched.login };
           closeModal();
           renderAdminPanel();
-          // Sempre abrir na aba Bússola Social
           document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.remove('active'));
           document.getElementById('admin-sub-bussola').classList.add('active');
           document.querySelectorAll('.admin-tab-btn').forEach(b => {

@@ -1940,5 +1940,67 @@
       if (window.lucide) window.lucide.createIcons();
     })();
   </script>
+
+  <script id="escutaEmailOnlyScript">
+    (function () {
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxYCR7HCkbAZxN9qFV6952cTd3uqIqEgBAlQr62NtqubLoYdE-0cfwPP42KmjbqcP2i/exec';
+
+      // Escuta Ativa: envia DIRETO para o e-mail oficial (SEM gravar linha na planilha)
+      const escutaForm = document.getElementById('listening-form');
+      if (escutaForm) {
+        escutaForm.addEventListener('submit', function () {
+          try {
+            const g = (sel) => {
+              const el = escutaForm.querySelector(sel);
+              return el ? (el.value || '').trim() : '';
+            };
+            const payload = {
+              tipo: 'escuta_ativa',
+              origem: 'Site Oficial (Escuta Ativa)',
+              nome: g('#listen-name, input[type="text"]') || 'Não informado',
+              contato: g('#listen-contact, input[type="email"], input[type="tel"]') || 'Não informado',
+              assunto: g('#listen-topic, select') || 'Escuta Ativa',
+              mensagem: g('#listen-message, textarea') || '',
+              dataEnvio: new Date().toLocaleString('pt-BR')
+            };
+            if (payload.mensagem) {
+              fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+              }).catch(() => {});
+            }
+          } catch (e) {}
+        });
+      }
+
+      // Registro unificado de cliques em WhatsApp para o relatório ADM (4 canais)
+      document.addEventListener('click', function (ev) {
+        const link = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/5585981374881"]') : null;
+        if (!link) return;
+        try {
+          const payload = {
+            tipo: 'whatsapp_log',
+            origem: 'WhatsApp',
+            canal: 'WhatsApp',
+            assunto: (link.textContent || 'Contato via WhatsApp').trim().slice(0, 80),
+            urlOrigem: window.location.pathname || 'index.html',
+            dataRegistro: new Date().toISOString()
+          };
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=utf-8' }));
+          } else {
+            fetch(APPS_SCRIPT_URL, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            }).catch(() => {});
+          }
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
