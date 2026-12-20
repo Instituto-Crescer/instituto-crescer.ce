@@ -1,26 +1,25 @@
-# Instituto Crescer — Site Oficial + App Doa Anjo
+# Instituto Crescer: Site Oficial + App Doa Anjo
 
-Repositório oficial integrado do **Instituto Crescer** (CNPJ 09.378.267/0001-91) — *"Cultivar o saber é transformar o futuro."*
+Repositório oficial integrado do **Instituto Crescer** (CNPJ 09.378.267/0001-91) | *"Cultivar o saber é transformar o futuro."*
 
 ## Estrutura do Repositório (GitHub Pages)
-- `index.html` — Site oficial do Instituto Crescer (logo corrigida `TRANSFORMAR`, duas sedes: Fortaleza e Caucaia, Campanha Contínua Doa Anjo o ano inteiro, Calendário de Ações e Feed Automático do Instagram `@crescerinstituto.ce`).
-- `doa-anjo/index.html` — App **Doa Anjo** (Visão Doador limpa + Visão ADM · Bússola Social oculta via `?adm=1`, `#adm` ou 3 cliques no rodapé), conectado ao Google Apps Script (e-mails automáticos + Google Sheets).
-- `google-apps-script-emails.gs` — Código do Google Apps Script (Doadores Ativos, Doações e Bússola Social).
-- `logo-instituto-crescer-corrigida.png` — Logomarca oficial corrigida (`TRANSFORMAR`).
-- `.nojekyll` — Garante publicação instantânea sem conflitos no GitHub Pages.
+- `index.html`: Site oficial do Instituto Crescer (duas sedes: Fortaleza e Caucaia, campanha recorrente **Doa Anjo**, galeria **Natal Solidário 2026**, **Escuta Ativa** somente por e-mail e **Portal da Transparência** ao final).
+- `doa-anjo.html`: App **Doa Anjo** (visão doador limpa + visão ADM e Bússola Social oculta via `?adm=1`, `#adm` ou 3 cliques no rodapé), integrado ao Google Apps Script e Google Sheets.
+- `manifest.webmanifest`, `sw.js` e `icon-doa-anjo.png`: Arquivos para instalação do app no celular (PWA).
+- `google-apps-script-emails.gs`: Código de referência do Google Apps Script (Doadores Ativos, Doações, Bússola Social, Escuta Ativa e retorno por e-mail).
+- `logo-instituto-crescer-corrigida.png`: Logomarca oficial do Instituto Crescer.
+- `.nojekyll`: Garante publicação direta sem conflitos no GitHub Pages.
 
-## Publicação Gratuita na Organização GitHub (`instituto-crescer`)
-1. Suba os arquivos para a ramificação `main` do repositório `instituto-crescer.ce`.
-2. Em **Settings → Pages → Build and deployment**, selecione **Deploy from a branch → `main` → `/ (root)`**.
-3. Endereços ativos:
-   - Site oficial: `https://instituto-crescer.github.io/instituto-crescer.ce/`
-   - App Doa Anjo (Doadores): `https://instituto-crescer.github.io/instituto-crescer.ce/doa-anjo/`
-   - App Doa Anjo (Acesso ADM · Bússola Social): `https://instituto-crescer.github.io/instituto-crescer.ce/doa-anjo/?adm=1`
+## Endereços Ativos
+- **Site oficial:** https://instituto-crescer.github.io/instituto-crescer.ce/
+- **App Doa Anjo (Doadores):** https://instituto-crescer.github.io/instituto-crescer.ce/doa-anjo.html
+- **App Doa Anjo (Acesso ADM e Bússola Social):** https://instituto-crescer.github.io/instituto-crescer.ce/doa-anjo.html?adm=1
 
-## Ativar Fotos Automáticas do Instagram (`@crescerinstituto.ce`)
-1. Crie uma conta gratuita em https://behold.so e conecte `@crescerinstituto.ce`.
-2. Copie o **Feed ID** gerado e cole na linha `const BEHOLD_FEED_ID = 'SEU_FEED_ID_AQUI';` dentro do `index.html`.
-3. Toda nova foto publicada no Instagram aparecerá automaticamente no site.
+## Publicação no GitHub Pages
+1. Envie os arquivos soltos na raiz da ramificação principal (`main`).
+2. Em **Settings > Pages > Build and deployment**, mantenha **Deploy from a branch**, ramificação principal (`main`) e pasta `/ (root)`.
 
----
-© 2026 Doa Anjo — Direitos autorais exclusivos de Patrícia Helena Bezerra da Silva.
+## Contato Institucional
+- **E-mail e Pix:** crescerinstituto.ce@gmail.com
+- **WhatsApp:** (85) 98137-4881
+- **Instagram:** @crescerinstituto.ce
